@@ -30,18 +30,24 @@ Key differences from an ad-hoc patching approach:
   `npm pack` + `wget` because they are large binary blobs not suited for
   version control.
 
+### File ownership
+
+The runtime image runs as `uid/gid 1001:1001`. An explicit
+`RUN chown -R 1001:1001 && chmod -R a+rX` step in the final stage
+ensures correct ownership and read permissions regardless of the
+permissions on source files in the build context.
+`COPY --chown` is **not** used because it is silently ignored in
+some Docker/BuildKit configurations.
+
 ### Build and run
 
 ```sh
 # From the directory containing this repo:
 docker build -t galene:on6zq .
 
-# Run (adjust paths / ports to your setup):
-docker run -d \
-  -p 8443:8443 \
-  -v /path/to/groups:/groups \
-  -v /path/to/data:/data \
-  galene:on6zq
+# Force a clean rebuild (e.g. after source changes):
+docker compose build --no-cache galene
+docker compose up -d --force-recreate galene
 ```
 
 See [`galene-install.md`](galene-install.md) for full configuration
