@@ -38,7 +38,9 @@ COPY --from=build --chown=1001:1001 /out/galene      /opt/galene/galene
 COPY --from=build --chown=1001:1001 /out/galenectl   /usr/local/bin/galenectl
 COPY --from=build --chown=1001:1001 /src/static      /opt/galene/static
 
-RUN mkdir -p /data /groups && chown 1001:1001 /data /groups
+RUN mkdir -p /data /groups && chown 1001:1001 /opt/galene /data /groups
+
+USER 1001:1001
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["/opt/galene/galene"]
