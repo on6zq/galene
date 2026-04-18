@@ -286,14 +286,16 @@ function reflectSettings() {
     if(settings.hasOwnProperty('preprocessing')) {
         getInputElement('preprocessingbox').checked = settings.preprocessing;
     } else {
-        settings.preprocessing = getInputElement('preprocessingbox').checked;
+        settings.preprocessing = true;
+        getInputElement('preprocessingbox').checked = true;
         store = true;
     }
 
     if(settings.hasOwnProperty('hqaudio')) {
         getInputElement('hqaudiobox').checked = settings.hqaudio;
     } else {
-        settings.hqaudio = getInputElement('hqaudiobox').checked;
+        settings.hqaudio = false;
+        getInputElement('hqaudiobox').checked = false;
         store = true;
     }
 
@@ -2490,9 +2492,9 @@ function inviteMenu() {
     now.setSeconds(0);
     let nb = getInputElement('invite-not-before');
     nb.min = dateToInput(now);
+    nb.value = dateToInput(now);
     let ex = getInputElement('invite-expires');
-    let expires = new Date(now);
-    expires.setDate(expires.getDate() + 2);
+    let expires = new Date(now.getTime() + 4 * 60 * 60 * 1000);
     ex.min = dateToInput(now);
     ex.value = dateToInput(expires);
     d.showModal();
