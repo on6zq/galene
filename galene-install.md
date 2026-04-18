@@ -1,5 +1,40 @@
 # Galene installation instructions
 
+## Docker installation (ON6ZQ branch)
+
+The ON6ZQ branch includes a `Dockerfile` that builds Galène — including
+the MediaPipe background-blur assets — directly from the local source
+tree without any runtime patching.
+
+### Build the image
+
+```sh
+git clone https://github.com/on6zq/galene.git
+cd galene
+git checkout ON6ZQ
+docker build -t galene:on6zq .
+```
+
+### Run the container
+
+```sh
+docker run -d \
+  --name galene \
+  -p 8443:8443 \
+  -v /path/to/groups:/groups \
+  -v /path/to/data:/data \
+  galene:on6zq
+```
+
+- Mount your group configuration files under `/groups` (see *Group
+  configuration* below).
+- Mount your `data` directory under `/data` for TLS certificates
+  (`cert.pem` / `key.pem`) and any persistent state.
+- If you don't have a TLS certificate, Galène will generate a
+  self-signed one and print a warning to the logs.
+
+---
+
 ## Basic installation
 
 ### Build the Galene binary
