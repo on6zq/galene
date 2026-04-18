@@ -34,11 +34,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /opt/galene
 
-COPY --from=build --chown=1001:1001 /out/galene      /opt/galene/galene
-COPY --from=build --chown=1001:1001 /out/galenectl   /usr/local/bin/galenectl
-COPY --from=build --chown=1001:1001 /src/static      /opt/galene/static
+COPY --from=build /out/galene      /opt/galene/galene
+COPY --from=build /out/galenectl   /usr/local/bin/galenectl
+COPY --from=build /src/static      /opt/galene/static
 
-RUN mkdir -p /data /groups && chown 1001:1001 /opt/galene /data /groups
+RUN mkdir -p /data /groups && \
+    chown -R 1001:1001 /opt/galene /data /groups && \
+    chmod -R a+rX /opt/galene/static
 
 USER 1001:1001
 
