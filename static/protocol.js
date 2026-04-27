@@ -929,6 +929,12 @@ ServerConnection.prototype.gotOffer = async function(id, label, source, username
         let answer = await c.pc.createAnswer();
         if(!answer)
             throw new Error("Didn't create answer");
+        if(answer.sdp && /Firefox\//.test(navigator.userAgent)) {
+            answer = {
+                type: answer.type,
+                sdp: answer.sdp.replace(/^a=setup:active$/gm, 'a=setup:passive'),
+            };
+        }
         await c.pc.setLocalDescription(answer);
         this.send({
             type: 'answer',
